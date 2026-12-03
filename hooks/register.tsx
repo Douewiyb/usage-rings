@@ -118,13 +118,16 @@ export const register: Register = on => {
 
     const hit = await read($, hitRate)
     const t = await read($, now)
+    // No cache reading yet: no ring. A cache that has expired reads 0%.
     const cacheLeft =
-      snap.cacheExpiresAt !== undefined && snap.cacheTtlMs
-        ? Math.max(0, Math.min(100, ((snap.cacheExpiresAt - t) / snap.cacheTtlMs) * 100))
-        : 0
+      snap.cacheTtlMs === undefined
+        ? undefined
+        : snap.cacheExpiresAt === undefined
+          ? 0
+          : Math.max(0, Math.min(100, ((snap.cacheExpiresAt - t) / snap.cacheTtlMs) * 100))
 
     type Ring = { key: string; label: string; percent?: number; detail?: string; higherIsBetter?: boolean }
-    const rings: Ring[] = [
+    const all: Ring[] = [
       {
         key: 'context',
         label: 'Context',
@@ -139,6 +142,10 @@ export const register: Register = on => {
       { key: 'hit', label: 'Cache hit', percent: hit ?? undefined, higherIsBetter: true },
       { key: 'ttl', label: 'Cache left', percent: cacheLeft, higherIsBetter: true },
     ]
+    // A ring with no reading is left out: off a subscription plan there are
+    // no 5h or weekly figures, and nothing at all before the first reply.
+    const rings = all.filter((r): r is Ring & { percent: number } => r.percent !== undefined)
+    if (rings.length === 0) return next(e)
 
     const ui = $.ui.resolve(e)
     const { Box, Text } = ui
@@ -146,10 +153,9 @@ export const register: Register = on => {
     return (
       <Box flexDirection="row" flexWrap="wrap" columnGap={2} alignItems="center">
         {rings.map(r => {
-          const known = r.percent !== undefined
-          const pct = r.percent ?? 0
-          const color = known ? ringColor(pct, r.higherIsBetter) : '#888'
-          const value = known ? `${Math.round(pct)}%` : '–'
+          const pct = r.percent
+          const color = ringColor(pct, r.higherIsBetter)
+          const value = `${Math.round(pct)}%`
           return (
             <Box key={r.key} flexDirection="row" alignItems="center" columnGap={1}>
               {e.surface === 'terminal' || !('Svg' in ui) ? (

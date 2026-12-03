@@ -3,5 +3,6 @@
   "version": "0.1.0",
   "description": "Rings above the prompt for context, 5-hour and weekly usage, and prompt cache hit rate and time left",
   "types": "./types/index.d.ts",
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png"
 }
