@@ -19,7 +19,7 @@ This is a private repository: you need read access on GitHub, and a git credenti
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install usage-rings --marketplace OWNER/usage-rings
+/plugin install usage-rings --marketplace Douewiyb/usage-rings
 ```
 
 Answer `y` to add the marketplace, then press Enter to pick the user scope.
@@ -27,7 +27,7 @@ Answer `y` to add the marketplace, then press Enter to pick the user scope.
 From a shell:
 
 ```
-claude plugin install usage-rings --marketplace OWNER/usage-rings
+claude plugin install usage-rings --marketplace Douewiyb/usage-rings
 ```
 
-In the desktop app, where `/plugin` does not run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `OWNER/usage-rings`, then **Add plugin**.
+In the desktop app, where `/plugin` does not run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `Douewiyb/usage-rings`, then **Add plugin**.
