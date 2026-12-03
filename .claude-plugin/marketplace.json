@@ -1,0 +1,13 @@
+{
+  "name": "usage-rings",
+  "description": "Usage rings above the Claude Code prompt",
+  "owner": {
+    "name": "usage-rings authors"
+  },
+  "plugins": [
+    {
+      "name": "usage-rings",
+      "source": "./"
+    }
+  ]
+}
